@@ -1,0 +1,21 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+//  The discount below prices; an empty element takes no space.
+.price-discount {
+    color: @color-red10;
+    font-size: 1.2rem;
+    line-height: 1.5;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.product-info-main .price-discount {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
