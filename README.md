@@ -55,6 +55,9 @@ The discount is shown below the price in a smaller, red font. Themes can change 
 - PHP 8.1 or newer
 - The Luma theme or a theme based on it
 
+For the Hyvä theme:
+[Infrangible Price Discount Hyvä](https://www.infrangible.dev/modules/catalog-product-price-discount-hyva).
+
 ## Installation
 
 ```bash
