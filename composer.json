@@ -2,7 +2,7 @@
     "name": "infrangible/m2-catalog-product-price-discount",
     "description": "Shows how much customers save next to reduced prices, as amount and in percent, on product pages and in product lists, following the selected variant and options.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "keywords": [
         "Magento",

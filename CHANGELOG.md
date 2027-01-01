@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- The discount of a configurable product was shown a second time if one of its variants had a tier price.
+
 ## 1.0.0
 
 ### Added

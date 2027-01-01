@@ -17,6 +17,7 @@ use Magento\Catalog\Model\Product;
 use Magento\Catalog\Pricing\Price\FinalPrice;
 use Magento\Catalog\Pricing\Price\FinalPriceInterface;
 use Magento\Catalog\Pricing\Price\RegularPrice;
+use Magento\Catalog\Pricing\Price\TierPrice;
 use Magento\Catalog\Pricing\Render\FinalPriceBox as Subject;
 use Magento\ConfigurableProduct\Model\Product\Type\Configurable;
 use Magento\Framework\Pricing\Render;
@@ -49,7 +50,9 @@ class FinalPriceBox
     {
         $product = $subject->getSaleableItem();
 
-        if (trim($result) === '' || ! $product instanceof Product || $product->getTypeId() === 'grouped') {
+        if (trim($result) === '' || ! $product instanceof Product || $product->getTypeId() === 'grouped' ||
+            // the tier prices of the variants of a configurable product are shown in a price box of their own
+            $subject->getPrice()->getPriceCode() === TierPrice::PRICE_CODE) {
             return $result;
         }
 

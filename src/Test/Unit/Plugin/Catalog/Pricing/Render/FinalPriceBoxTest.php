@@ -72,11 +72,20 @@ class FinalPriceBoxTest extends TestCase
      * @param string|null $zone
      * @param array<string, PriceInterface> $prices
      * @param bool $isShown
+     * @param string $priceCode
      *
      * @return string
      */
-    private function render(string $typeId, ?string $zone, array $prices, bool $isShown = true): string
-    {
+    private function render(
+        string $typeId,
+        ?string $zone,
+        array $prices,
+        bool $isShown = true,
+        string $priceCode = 'final_price'
+    ): string {
+        $price = $this->createStub(PriceInterface::class);
+        $price->method('getPriceCode')->willReturn($priceCode);
+
         $product = $this->createStub(Product::class);
         $product->method('getTypeId')->willReturn($typeId);
         $product->method('getStoreId')->willReturn(1);
@@ -84,6 +93,7 @@ class FinalPriceBoxTest extends TestCase
         $subject = $this->createStub(Subject::class);
         $subject->method('getSaleableItem')->willReturn($product);
         $subject->method('getData')->willReturn($zone);
+        $subject->method('getPrice')->willReturn($price);
         $subject->method('getPriceType')->willReturnCallback(
             static fn(string $code): PriceInterface => $prices[ $code ] ?? $prices[ 'final_price' ]
         );
@@ -145,6 +155,19 @@ class FinalPriceBoxTest extends TestCase
 
         $this->assertSame($expected, $this->render($typeId, $zone, $prices));
         $this->assertSame('box', $this->render($typeId, $zone, $prices, false));
+    }
+
+    /**
+     * The box with the tier prices of the variants stays the same, the discount is shown at the final price.
+     */
+    public function testKeepsTheBoxWithTierPrices(): void
+    {
+        $prices = [
+            'regular_price' => $this->createPrice(PriceInterface::class, 40.0),
+            'final_price'   => $this->createPrice(PriceInterface::class, 34.0)
+        ];
+
+        $this->assertSame('box', $this->render('configurable', 'item_view', $prices, true, 'tier_price'));
     }
 
     /**
